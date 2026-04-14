@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Claw Machine Portfolio</title>
+<style>
+/* ── 폰트 ── */
+@font-face { font-family: 'Paperlogy'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Paperlogy'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Paperlogy'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+
+:root {
+  --machine-pink: #ff8ab4;    /* 기계 메인 핑크 */
+  --machine-dark: #e86494;    /* 기계 그림자 핑크 */
+  --glass-blue: #e0f7fa;      /* 기계 유리창 느낌 */
+  --accent-yellow: #fff176;   /* 버튼/코인 포인트 */
+  --text-main: #5c2d3f;
+}
+
+body {
+  font-family: 'Paperlogy', sans-serif;
+  background: #fff0f5;
+  color: var(--text-main);
+  padding: 40px 10px;
+  display: flex; justify-content: center;
+}
+
+.machine-container {
+  max-width: 800px; width: 100%;
+  background: var(--machine-pink);
+  border: 8px solid var(--machine-dark);
+  border-radius: 40px 40px 15px 15px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 0 #d4527f;
+}
+
+/* ── 기계 상단 ── */
+.machine-top {
+  background: var(--machine-dark);
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+}
+.machine-top h1 {
+  font-size: 24px; font-weight: 800;
+  text-shadow: 2px 2px 0 var(--text-main);
+  letter-spacing: 2px;
+}
+
+/* ── 내부 유리창 (컨텐츠 영역) ── */
+.machine-display {
+  background: var(--glass-blue);
+  margin: 15px;
+  border-radius: 20px;
+  padding: 30px 20px;
+  border: 4px inset rgba(255,255,255,0.5);
+  min-height: 500px;
+}
+
+section { margin-bottom: 50px; }
+
+.section-title {
+  background: var(--machine-dark);
+  color: #fff;
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ── 프로필: 인형 태그 스타일 ── */
+.profile-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex; align-items: center; gap: 20px;
+  border: 3px dashed var(--machine-pink);
+}
+.avatar {
+  width: 80px; height: 80px;
+  background: var(--accent-yellow);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; border: 3px solid #fff;
+}
+
+/* ── 포트폴리오: 캡슐 스타일 ── */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.pf-item {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 50%; /* 캡슐 느낌 */
+  border: 4px solid #fff;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: relative;
+  transition: 0.3s;
+}
+.pf-item:hover { transform: scale(1.05) rotate(5deg); }
+.pf-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── 가격표: 티켓 스타일 ── */
+.price-ticket {
+  background: #fff;
+  border: 2px solid var(--machine-dark);
+  border-radius: 10px;
+  padding: 15px;
+  display: flex; justify-content: space-between;
+  margin-bottom: 10px;
+  position: relative;
+}
+.price-ticket::before, .price-ticket::after {
+  content: ''; position: absolute;
+  width: 20px; height: 20px;
+  background: var(--glass-blue);
+  border-radius: 50%;
+  top: 50%; transform: translateY(-50%);
+}
+.price-ticket::before { left: -12px; border-right: 2px solid var(--machine-dark); }
+.price-ticket::after { right: -12px; border-left: 2px solid var(--machine-dark); }
+
+/* ── 하단 컨트롤러 (문의양식 영역) ── */
+.machine-control {
+  background: var(--machine-dark);
+  padding: 30px 20px;
+  border-top: 8px solid var(--machine-pink);
+}
+.input-group { margin-bottom: 15px; }
+.input-label { color: #fff; font-size: 12px; font-weight: 700; margin-bottom: 5px; display: block; }
+.machine-input {
+  width: 100%; background: #fff; border: none; border-radius: 10px;
+  padding: 12px; font-family: 'Paperlogy';
+}
+
+.start-btn {
+  width: 100%;
+  background: var(--accent-yellow);
+  color: var(--text-main);
+  border: none;
+  padding: 20px;
+  border-radius: 20px;
+  font-size: 18px; font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #fbc02d;
+  transition: 0.1s;
+}
+.start-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #fbc02d; }
+
+@media (max-width: 600px) {
+  .pf-grid { grid-template-columns: repeat(2, 1fr); }
+  .profile-card { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="machine-container">
+  <div class="machine-top">
+    <h1>♡ CLAW MACHINE ♡</h1>
+  </div>
+
+  <div class="machine-display">
+    <section>
+      <div class="section-title">PLAYER INFO</div>
+      <div class="profile-card">
+        <div class="avatar">🧸</div>
+        <div class="profile-info">
+          <h2 style="color: var(--machine-dark);">작가님_인형</h2>
+          <p style="font-size: 13px;">당신의 상상을 인형으로 만들어드려요!</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">COIN MENU</div>
+      <div class="price-ticket">
+        <span>Type-A. Doodle</span>
+        <strong style="color: var(--machine-dark);">2 COINS</strong>
+      </div>
+      <div class="price-ticket">
+        <span>Type-B. Full-Color</span>
+        <strong style="color: var(--machine-dark);">5 COINS</strong>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">CAPSULE GALLERY</div>
+      <div class="pf-grid" id="pfGrid">
+        <div class="pf-item"><img src="https://via.placeholder.com/300/fff/ff8ab4?text=Capsule"></div>
+        <div class="pf-item"><img src="https://via.placeholder.com/300/fff/ff8ab4?text=Capsule"></div>
+        <div class="pf-item"><img src="https://via.placeholder.com/300/fff/ff8ab4?text=Capsule"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="machine-control">
+    <div class="input-group">
+      <span class="input-label">INSERT NAME (닉네임)</span>
+      <input type="text" class="machine-input" id="fm_nick" placeholder="의뢰인 닉네임">
+    </div>
+    <div class="input-group">
+      <span class="input-label">SELECT MISSION (타입 선택)</span>
+      <input type="text" class="machine-input" id="fm_type" placeholder="Type A 또는 B">
+    </div>
+    <div class="input-group">
+      <span class="input-label">REWARD DESCRIPTION (상세 내용)</span>
+      <textarea class="machine-input" id="fm_concept" rows="3" placeholder="어떤 인형을 원하시나요?"></textarea>
+    </div>
+    
+    <button class="start-btn" onclick="copyForm()">PRESS START (복사하기)</button>
+    <p style="text-align: center; color: #fff; font-size: 10px; margin-top: 15px; opacity: 0.8;">
+      INSERT COIN TO START THE COMMISSION
+    </p>
+  </div>
+</div>
+
+<script>
+// 기존 자바스크립트 로직(renderPf, copyForm 등)을 여기에 그대로 사용하세요!
+</script>
+
+</body>
+</html>
